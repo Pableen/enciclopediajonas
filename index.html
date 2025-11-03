@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escuela Técnica Digital - Equipo Alpha</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700;900&family=UnifrakturMaguntia&display=swap');
+        
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cinzel', serif;
+            line-height: 1.6;
+            color: #2c1810;
+            background: #1a1a1a;
+            background-image: 
+                radial-gradient(circle at 20% 20%, #8b4513 1px, transparent 1px),
+                radial-gradient(circle at 80% 80%, #654321 1px, transparent 1px),
+                linear-gradient(45deg, #2c1810 25%, transparent 25%),
+                linear-gradient(-45deg, #2c1810 25%, transparent 25%);
+            background-size: 60px 60px, 40px 40px, 20px 20px, 20px 20px;
+            min-height: 100%;
+            position: relative;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none"><g transform="rotate(45 24 24)"><defs><linearGradient id="blade" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:%23E8E8E8"/><stop offset="50%" style="stop-color:%23FFFFFF"/><stop offset="100%" style="stop-color:%23C0C0C0"/></linearGradient><linearGradient id="guard" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:%23B8860B"/><stop offset="50%" style="stop-color:%23FFD700"/><stop offset="100%" style="stop-color:%23DAA520"/></linearGradient></defs><path d="M22 2 L26 2 L25 28 L23 28 Z" fill="url(%23blade)" stroke="%23A0A0A0" stroke-width="0.5"/><path d="M24 2 L24 28" stroke="%23D0D0D0" stroke-width="0.5"/><rect x="18" y="27" width="12" height="3" rx="1" fill="url(%23guard)" stroke="%23B8860B" stroke-width="0.5"/><ellipse cx="24" cy="32" rx="2" ry="1.5" fill="%238B4513"/><rect x="23" y="31" width="2" height="8" rx="1" fill="%23654321" stroke="%234A2C17" stroke-width="0.3"/><circle cx="24" cy="39" r="2" fill="%23B8860B" stroke="%23DAA520" stroke-width="0.5"/></g></svg>') 24 24, auto;
+        }
+
+        /* Cursor especial para elementos interactivos */
+        a, button, .cta-button, nav a, .member-card, .content-card {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56" fill="none"><g transform="rotate(45 28 28)"><defs><linearGradient id="goldBlade" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:%23FFE55C"/><stop offset="30%" style="stop-color:%23FFFF99"/><stop offset="70%" style="stop-color:%23FFD700"/><stop offset="100%" style="stop-color:%23DAA520"/></linearGradient><linearGradient id="goldGuard" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:%23B8860B"/><stop offset="50%" style="stop-color:%23FFD700"/><stop offset="100%" style="stop-color:%23DAA520"/></linearGradient><radialGradient id="pommel" cx="50%" cy="30%"><stop offset="0%" style="stop-color:%23FFD700"/><stop offset="70%" style="stop-color:%23DAA520"/><stop offset="100%" style="stop-color:%23B8860B"/></radialGradient></defs><path d="M26 3 L30 3 L29 35 L27 35 Z" fill="url(%23goldBlade)" stroke="%23DAA520" stroke-width="0.8"/><path d="M28 3 L28 35" stroke="%23FFFF99" stroke-width="0.6"/><path d="M25 2 L31 2 L30 4 L26 4 Z" fill="%23FFFF99" stroke="%23FFD700" stroke-width="0.3"/><rect x="20" y="34" width="16" height="4" rx="2" fill="url(%23goldGuard)" stroke="%23B8860B" stroke-width="0.8"/><ellipse cx="28" cy="40" rx="2.5" ry="2" fill="%238B4513" stroke="%23654321" stroke-width="0.4"/><rect x="27" y="39" width="2" height="10" rx="1" fill="%23654321" stroke="%234A2C17" stroke-width="0.4"/><circle cx="28" cy="49" r="3" fill="url(%23pommel)" stroke="%23B8860B" stroke-width="0.6"/><circle cx="28" cy="49" r="1.5" fill="%23FFD700"/></g></svg>') 28 28, pointer;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.3) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="stone" patternUnits="userSpaceOnUse" width="20" height="20"><rect width="20" height="20" fill="%23f4e4bc" opacity="0.05"/><circle cx="10" cy="10" r="1" fill="%23d4af37" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23stone)"/></svg>');
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        /* Header con navegación */
+        header {
+            background: linear-gradient(135deg, #2c1810, #1a0f08);
+            border-bottom: 8px solid #d4af37;
+            border-top: 3px solid #8b4513;
+            padding: 1.5rem 0;
+            box-shadow: 
+                0 8px 25px rgba(0,0,0,0.6),
+                inset 0 -5px 15px rgba(139, 69, 19, 0.3),
+                0 0 0 2px #654321;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            position: relative;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 15px;
+            background: repeating-linear-gradient(
+                90deg,
+                #8b4513 0px,
+                #8b4513 20px,
+                #654321 20px,
+                #654321 25px,
+                #8b4513 25px,
+                #8b4513 45px
+            );
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                #d4af37 0px,
+                #d4af37 15px,
+                #b8860b 15px,
+                #b8860b 30px
+            );
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .school-logo {https://aulavirtual.cobaejescolar.edu.mx/pluginfile.php/1/core_admin/logocompact/300x300/1643482321/logoc.png
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #d4af37, #8b4513);
+            border: 5px solid #654321;
+            border-radius: 0;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a0f08;
+            font-weight: 900;
+            font-size: 2rem;
+            font-family: 'Cinzel Decorative', cursive;
+            box-shadow: 
+                inset 0 3px 8px rgba(0,0,0,0.4),
+                0 5px 15px rgba(0,0,0,0.5);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+
+        .team-emblem {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(45deg, #8b0000, #dc143c);
+            border: 4px solid #d4af37;
+            border-radius: 0;
+            clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f4e4bc;
+            font-weight: 900;
+            font-size: 1.8rem;
+            font-family: 'UnifrakturMaguntia', cursive;
+            transform: rotate(-8deg);
+            box-shadow: 
+                inset 0 2px 6px rgba(0,0,0,0.3),
+                4px 4px 12px rgba(0,0,0,0.6);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .site-title {
+            margin: 0;
+            color: #f4e4bc;
+            font-size: 2rem;
+            font-family: 'Cinzel Decorative', cursive;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .team-name {
+            margin: 0;
+            color: #d4af37;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Cinzel', serif;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 1rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #f4e4bc;
+            font-weight: 600;
+            padding: 1rem 2rem;
+            border: 3px solid #8b4513;
+            border-radius: 0;
+            background: linear-gradient(135deg, #2c1810, #1a0f08);
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            font-family: 'Cinzel', serif;
+            position: relative;
+            clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
+            box-shadow: 
+                inset 0 2px 5px rgba(139, 69, 19, 0.3),
+                0 4px 10px rgba(0,0,0,0.4);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            right: 3px;
+            bottom: 3px;
+            border: 1px solid #d4af37;
+            clip-path: polygon(8% 0%, 92% 0%, 100% 50%, 92% 100%, 8% 100%, 0% 50%);
+            opacity: 0.6;
+        }
+
+        nav a:hover {
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #1a0f08;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                inset 0 3px 8px rgba(0,0,0,0.2),
+                0 8px 20px rgba(0,0,0,0.6);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* Contenido principal */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .hero-section {
+            text-align: center;
+            background: 
+                radial-gradient(ellipse at center, #f4e4bc 0%, #d4af37 50%, #8b4513 100%);
+            color: #1a0f08;
+            padding: 5rem 4rem;
+            border: 8px solid #654321;
+            margin-bottom: 4rem;
+            box-shadow: 
+                0 0 0 15px #8b4513,
+                0 0 0 25px #2c1810,
+                0 20px 40px rgba(0,0,0,0.7),
+                inset 0 0 50px rgba(139, 69, 19, 0.2);
+            position: relative;
+            clip-path: polygon(5% 0%, 95% 0%, 100% 10%, 100% 90%, 95% 100%, 5% 100%, 0% 90%, 0% 10%);
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -25px;
+            left: -25px;
+            right: -25px;
+            bottom: -25px;
+            background: 
+                repeating-conic-gradient(
+                    from 0deg at 50% 50%,
+                    #8b4513 0deg 45deg,
+                    #654321 45deg 90deg,
+                    #2c1810 90deg 135deg,
+                    #654321 135deg 180deg
+                );
+            z-index: -1;
+            clip-path: polygon(3% 0%, 97% 0%, 100% 8%, 100% 92%, 97% 100%, 3% 100%, 0% 92%, 0% 8%);
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 3px double #8b4513;
+            clip-path: polygon(3% 0%, 97% 0%, 100% 8%, 100% 92%, 97% 100%, 3% 100%, 0% 92%, 0% 8%);
+            pointer-events: none;
+        }
+
+        .hero-section h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Cinzel Decorative', cursive;
+            text-shadow: 
+                3px 3px 0px #8b4513,
+                6px 6px 10px rgba(0,0,0,0.5);
+            letter-spacing: 4px;
+            color: #1a0f08;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .hero-section p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.9;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #8b0000, #dc143c, #8b0000);
+            color: #f4e4bc;
+            padding: 1.5rem 3rem;
+            text-decoration: none;
+            border: 4px solid #d4af37;
+            font-weight: 700;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.2rem;
+            position: relative;
+            clip-path: polygon(15% 0%, 85% 0%, 100% 25%, 100% 75%, 85% 100%, 15% 100%, 0% 75%, 0% 25%);
+            box-shadow: 
+                inset 0 3px 8px rgba(212, 175, 55, 0.3),
+                0 8px 20px rgba(0,0,0,0.6);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .cta-button::before {
+            content: '⚔️';
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+        }
+
+        .cta-button::after {
+            content: '⚔️';
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%) scaleX(-1);
+            font-size: 1.5rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                inset 0 5px 15px rgba(212, 175, 55, 0.5),
+                0 15px 35px rgba(0,0,0,0.8);
+            background: linear-gradient(135deg, #d4af37, #ffd700, #d4af37);
+            color: #1a0f08;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .cobaej-logo {
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Secciones de contenido */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .content-card {
+            background: 
+                radial-gradient(ellipse at top left, #f4e4bc 0%, #e6d3a3 50%, #d4af37 100%);
+            border: 6px solid #654321;
+            padding: 2.5rem;
+            box-shadow: 
+                inset 0 0 30px rgba(139, 69, 19, 0.2),
+                0 0 0 3px #8b4513,
+                0 0 0 8px #2c1810,
+                15px 15px 0 #8b4513,
+                20px 20px 30px rgba(0,0,0,0.6);
+            transition: all 0.4s ease;
+            position: relative;
+            clip-path: polygon(8% 0%, 92% 0%, 100% 8%, 100% 92%, 92% 100%, 8% 100%, 0% 92%, 0% 8%);
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 3px double #8b4513;
+            pointer-events: none;
+            clip-path: polygon(5% 0%, 95% 0%, 100% 5%, 100% 95%, 95% 100%, 5% 100%, 0% 95%, 0% 5%);
+        }
+
+        .content-card::after {
+            content: '🏰';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            background: #8b4513;
+            padding: 0.5rem;
+            border-radius: 50%;
+            border: 3px solid #d4af37;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.4);
+        }
+
+        .content-card:hover {
+            transform: translateY(-8px) rotate(2deg) scale(1.02);
+            box-shadow: 
+                inset 0 0 40px rgba(139, 69, 19, 0.3),
+                0 0 0 3px #8b4513,
+                0 0 0 8px #2c1810,
+                20px 20px 0 #d4af37,
+                25px 25px 40px rgba(0,0,0,0.7);
+        }
+
+        .content-card h2 {
+            color: #2c1810;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            font-family: 'Cinzel Decorative', cursive;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(139, 69, 19, 0.3);
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .content-card p {
+            color: #2c1810;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(139, 69, 19, 0.2);
+        }
+
+        .content-card ul {
+            color: #2c1810;
+            padding-left: 2rem;
+            list-style: none;
+        }
+
+        .content-card li {
+            margin-bottom: 1rem;
+            font-weight: 600;
+            font-family: 'Cinzel', serif;
+            position: relative;
+            padding-left: 2rem;
+            text-shadow: 1px 1px 2px rgba(139, 69, 19, 0.1);
+        }
+
+        .content-card li::before {
+            content: '⚜️';
+            position: absolute;
+            left: 0;
+            color: #8b0000;
+            font-size: 1.2rem;
+        }
+
+        /* Sección de equipo */
+        .team-section {
+            background: 
+                linear-gradient(135deg, #1a0f08 0%, #2c1810 50%, #1a0f08 100%),
+                radial-gradient(ellipse at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            color: #f4e4bc;
+            padding: 4rem 3rem;
+            border: 10px solid #654321;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: 
+                0 0 0 5px #8b4513,
+                0 0 0 15px #2c1810,
+                0 0 0 20px #d4af37,
+                0 25px 50px rgba(0,0,0,0.8),
+                inset 0 0 100px rgba(139, 69, 19, 0.2);
+            position: relative;
+            clip-path: polygon(3% 0%, 97% 0%, 100% 5%, 100% 95%, 97% 100%, 3% 100%, 0% 95%, 0% 5%);
+        }
+
+        .team-section::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    #8b4513 0px,
+                    #8b4513 15px,
+                    #654321 15px,
+                    #654321 30px,
+                    #2c1810 30px,
+                    #2c1810 45px
+                );
+            z-index: -1;
+            clip-path: polygon(2% 0%, 98% 0%, 100% 3%, 100% 97%, 98% 100%, 2% 100%, 0% 97%, 0% 3%);
+        }
+
+        .team-section h2 {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 3rem;
+            color: #d4af37;
+            letter-spacing: 4px;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-shadow: 
+                3px 3px 0px #8b4513,
+                6px 6px 15px rgba(0,0,0,0.7);
+            position: relative;
+        }
+
+        .team-section h2::before {
+            content: '⚔️';
+            position: absolute;
+            left: -4rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5rem;
+        }
+
+        .team-section h2::after {
+            content: '⚔️';
+            position: absolute;
+            right: -4rem;
+            top: 50%;
+            transform: translateY(-50%) scaleX(-1);
+            font-size: 2.5rem;
+        }
+
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .member-card {
+            background: 
+                radial-gradient(ellipse at center, #f4e4bc 0%, #d4af37 70%, #8b4513 100%);
+            color: #1a0f08;
+            padding: 2.5rem 2rem;
+            border: 6px solid #654321;
+            box-shadow: 
+                inset 0 0 25px rgba(139, 69, 19, 0.2),
+                0 0 0 3px #8b4513,
+                0 0 0 8px #2c1810,
+                12px 12px 0 #8b0000,
+                18px 18px 30px rgba(0,0,0,0.6);
+            transform: rotate(-3deg);
+            transition: all 0.4s ease;
+            position: relative;
+            clip-path: polygon(10% 0%, 90% 0%, 100% 15%, 100% 85%, 90% 100%, 10% 100%, 0% 85%, 0% 15%);
+        }
+
+        .member-card::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 2px double #8b4513;
+            clip-path: polygon(8% 0%, 92% 0%, 100% 12%, 100% 88%, 92% 100%, 8% 100%, 0% 88%, 0% 12%);
+        }
+
+        .member-card:nth-child(even) {
+            transform: rotate(3deg);
+        }
+
+        .member-card:hover {
+            transform: rotate(0deg) scale(1.08) translateY(-10px);
+            box-shadow: 
+                inset 0 0 35px rgba(139, 69, 19, 0.3),
+                0 0 0 3px #8b4513,
+                0 0 0 8px #2c1810,
+                18px 18px 0 #d4af37,
+                25px 25px 40px rgba(0,0,0,0.8);
+        }
+
+        .member-avatar {
+            width: 100px;
+            height: 100px;
+            background: 
+                radial-gradient(circle, #8b0000 0%, #dc143c 50%, #8b0000 100%);
+            border: 5px solid #d4af37;
+            border-radius: 0;
+            clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f4e4bc;
+            font-size: 2.5rem;
+            font-weight: 900;
+            font-family: 'Cinzel Decorative', cursive;
+            box-shadow: 
+                inset 0 3px 8px rgba(0,0,0,0.4),
+                0 8px 15px rgba(0,0,0,0.5);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .member-card h3 {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+            color: #1a0f08;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(139, 69, 19, 0.3);
+        }
+
+        .member-card p {
+            font-weight: 600;
+            color: #8b0000;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 1rem;
+            font-family: 'Cinzel', serif;
+            text-shadow: 1px 1px 2px rgba(139, 69, 19, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: 
+                linear-gradient(135deg, #1a0f08 0%, #2c1810 50%, #1a0f08 100%),
+                radial-gradient(ellipse at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            color: #f4e4bc;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            border-top: 8px solid #8b4513;
+            border-bottom: 5px solid #d4af37;
+            box-shadow: 
+                0 -10px 25px rgba(0,0,0,0.6),
+                inset 0 10px 30px rgba(139, 69, 19, 0.2);
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                #8b4513 0px,
+                #8b4513 20px,
+                #654321 20px,
+                #654321 40px
+            );
+        }
+
+        footer::after {
+            content: '🏰 ⚔️ 🏰';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2c1810;
+            padding: 0.5rem 2rem;
+            border: 3px solid #d4af37;
+            border-radius: 0;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        footer p {
+            margin: 1rem 0;
+            font-weight: 600;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            letter-spacing: 1px;
+        }
+
+        /* Estilos para la página de lenguajes */
+        .languages-hero {
+            text-align: center;
+            background: 
+                radial-gradient(ellipse at center, #1a0f08 0%, #2c1810 50%, #1a0f08 100%);
+            color: #f4e4bc;
+            padding: 4rem 3rem;
+            border: 8px solid #8b4513;
+            margin-bottom: 3rem;
+            box-shadow: 
+                0 0 0 5px #654321,
+                0 0 0 15px #2c1810,
+                0 20px 40px rgba(0,0,0,0.8),
+                inset 0 0 50px rgba(139, 69, 19, 0.3);
+            position: relative;
+            clip-path: polygon(5% 0%, 95% 0%, 100% 10%, 100% 90%, 95% 100%, 5% 100%, 0% 90%, 0% 10%);
+        }
+
+        .languages-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Cinzel Decorative', cursive;
+            text-shadow: 
+                3px 3px 0px #8b4513,
+                6px 6px 15px rgba(0,0,0,0.7);
+            letter-spacing: 3px;
+            color: #d4af37;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .languages-hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .back-button {
+            background: linear-gradient(135deg, #8b4513, #654321);
+            color: #f4e4bc;
+            border: 4px solid #d4af37;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-family: 'Cinzel Decorative', cursive;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            clip-path: polygon(10% 0%, 90% 0%, 100% 25%, 100% 75%, 90% 100%, 10% 100%, 0% 75%, 0% 25%);
+            box-shadow: 
+                inset 0 3px 8px rgba(212, 175, 55, 0.3),
+                0 8px 20px rgba(0,0,0,0.6);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            background: linear-gradient(135deg, #d4af37, #ffd700);
+            color: #1a0f08;
+            box-shadow: 
+                inset 0 5px 15px rgba(0,0,0,0.2),
+                0 15px 35px rgba(0,0,0,0.8);
+        }
+
+        /* NUEVOS ESTILOS PARA ESCUDOS MEDIEVALES AUTÉNTICOS */
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            padding: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .medieval-shield {
+            position: relative;
+            width: 250px;
+            height: 300px;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            filter: drop-shadow(10px 10px 15px rgba(0,0,0,0.6));
+        }
+
+        .medieval-shield:hover {
+            transform: translateY(-15px) scale(1.08);
+            filter: drop-shadow(15px 20px 25px rgba(0,0,0,0.8));
+        }
+
+        .shield-base {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 30% 20%, #d4af37 0%, #b8860b 40%, #8b4513 100%);
+            clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+            border: 8px solid #654321;
+            box-shadow: 
+                inset 0 0 40px rgba(139, 69, 19, 0.4),
+                inset 0 10px 30px rgba(212, 175, 55, 0.3),
+                0 0 0 4px #8b4513,
+                0 0 0 12px #2c1810,
+                15px 15px 0 #8b0000;
+        }
+
+        .shield-border {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 6px double #d4af37;
+            clip-path: polygon(50% 5%, 90% 25%, 90% 75%, 50% 95%, 10% 75%, 10% 25%);
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent 0px,
+                    transparent 5px,
+                    rgba(139, 69, 19, 0.1) 5px,
+                    rgba(139, 69, 19, 0.1) 10px
+                );
+        }
+
+        .shield-design {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            right: 40px;
+            bottom: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .shield-icon {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #8b0000 0%, #dc143c 50%, #8b0000 100%);
+            border: 4px solid #d4af37;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f4e4bc;
+            font-size: 2rem;
+            font-weight: 900;
+            font-family: 'Cinzel Decorative', cursive;
+            margin-bottom: 1rem;
+            box-shadow: 
+                inset 0 3px 8px rgba(0,0,0,0.4),
+                0 5px 15px rgba(0,0,0,0.5);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .shield-title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.4rem;
+            color: #1a0f08;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(212, 175, 55, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .shield-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            color: #8b0000;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(139, 69, 19, 0.3);
+            font-style: italic;
+        }
+
+        /* Diseños específicos para cada escudo */
+        .shield-javascript .shield-base {
+            background: 
+                radial-gradient(ellipse at 30% 20%, #f7df1e 0%, #d4b830 40%, #8b7513 100%);
+        }
+
+        .shield-python .shield-base {
+            background: 
+                radial-gradient(ellipse at 30% 20%, #3776ab 0%, #2b5c84 40%, #1e415d 100%);
+        }
+
+        .shield-java .shield-base {
+            background: 
+                radial-gradient(ellipse at 30% 20%, #ed8b00 0%, #cc7700 40%, #8b4513 100%);
+        }
+
+        .shield-cpp .shield-base {
+            background: 
+                radial-gradient(ellipse at 30% 20%, #00599c 0%, #004a7c 40%, #003b5c 100%);
+        }
+
+        .shield-html .shield-base {
+            background: 
+                radial-gradient(ellipse at 30% 20%, #e34c26 0%, #c44122 40%, #8b4513 100%);
+        }
+
+        .shield-php .shield-base {
+            background: 
+                radial-gradient(ellipse at 30% 20%, #777bb4 0%, #65699c 40%, #4a4d73 100%);
+        }
+
+        .shield-react .shield-base {
+            background: 
+                radial-gradient(ellipse at 30% 20%, #61dafb 0%, #4ec4e4 40%, #2a8fb3 100%);
+        }
+
+        .shield-node .shield-base {
+            background: 
+                radial-gradient(ellipse at 30% 20%, #339933 0%, #2b7c2b 40%, #1e561e 100%);
+        }
+
+        /* Detalles decorativos medievales */
+        .shield-rivets {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .rivet {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #d4af37;
+            border: 2px solid #8b4513;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .rivet:nth-child(1) { top: 20%; left: 50%; transform: translateX(-50%); }
+        .rivet:nth-child(2) { top: 35%; left: 75%; }
+        .rivet:nth-child(3) { top: 35%; left: 25%; }
+        .rivet:nth-child(4) { top: 60%; left: 85%; }
+        .rivet:nth-child(5) { top: 60%; left: 15%; }
+        .rivet:nth-child(6) { top: 80%; left: 50%; transform: translateX(-50%); }
+
+        .shield-scratches {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, transparent 45%, rgba(0,0,0,0.1) 50%, transparent 55%),
+                linear-gradient(-45deg, transparent 45%, rgba(0,0,0,0.1) 50%, transparent 55%),
+                linear-gradient(90deg, transparent 45%, rgba(0,0,0,0.05) 50%, transparent 55%);
+            pointer-events: none;
+            mix-blend-mode: multiply;
+        }
+
+        /* Efectos de metal batido */
+        .shield-metal-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(255,255,255,0.2) 0%, transparent 50%);
+            clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+            pointer-events: none;
+        }
+
+        /* Brazales para los escudos */
+        .shield-strap {
+            position: absolute;
+            width: 40px;
+            height: 120px;
+            background: linear-gradient(90deg, #8b4513, #654321, #8b4513);
+            border: 3px solid #d4af37;
+            border-radius: 10px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        .shield-strap::before {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 20px;
+            background: #d4af37;
+            border: 2px solid #8b4513;
+            border-radius: 5px;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .shield-strap::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 20px;
+            background: #d4af37;
+            border: 2px solid #8b4513;
+            border-radius: 5px;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Modal de información del lenguaje */
+        .language-modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: 
+                radial-gradient(ellipse at center, #f4e4bc 0%, #d4af37 50%, #8b4513 100%);
+            border: 8px solid #654321;
+            padding: 3rem;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            clip-path: polygon(5% 0%, 95% 0%, 100% 10%, 100% 90%, 95% 100%, 5% 100%, 0% 90%, 0% 10%);
+            box-shadow: 
+                0 0 0 5px #8b4513,
+                0 0 0 15px #2c1810,
+                0 25px 50px rgba(0,0,0,0.9);
+            text-align: center;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 3rem;
+            font-weight: bold;
+            color: #8b0000;
+            cursor: pointer;
+            font-family: 'Cinzel Decorative', cursive;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .close-modal:hover {
+            color: #dc143c;
+            transform: scale(1.2);
+        }
+
+        /* Botón Comenzar Batalla */
+        .battle-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #8b0000, #dc143c, #8b0000);
+            color: #f4e4bc;
+            padding: 1.5rem 3rem;
+            text-decoration: none;
+            border: 4px solid #d4af37;
+            font-weight: 700;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.2rem;
+            position: relative;
+            clip-path: polygon(15% 0%, 85% 0%, 100% 25%, 100% 75%, 85% 100%, 15% 100%, 0% 75%, 0% 25%);
+            box-shadow: 
+                inset 0 3px 8px rgba(212, 175, 55, 0.3),
+                0 8px 20px rgba(0,0,0,0.6);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            margin: 2rem auto;
+            cursor: pointer;
+        }
+
+        .battle-button::before {
+            content: '⚔️';
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+        }
+
+        .battle-button::after {
+            content: '⚔️';
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%) scaleX(-1);
+            font-size: 1.5rem;
+        }
+
+        .battle-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                inset 0 5px 15px rgba(212, 175, 55, 0.5),
+                0 15px 35px rgba(0,0,0,0.8);
+            background: linear-gradient(135deg, #d4af37, #ffd700, #d4af37);
+            color: #1a0f08;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Estilos para la página del juego */
+        .game-page {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .game-header {
+            background: 
+                radial-gradient(ellipse at center, #1a0f08 0%, #2c1810 50%, #1a0f08 100%);
+            color: #f4e4bc;
+            padding: 2rem;
+            border: 8px solid #8b4513;
+            margin-bottom: 2rem;
+            box-shadow: 
+                0 0 0 5px #654321,
+                0 0 0 15px #2c1810,
+                0 20px 40px rgba(0,0,0,0.8),
+                inset 0 0 50px rgba(139, 69, 19, 0.3);
+            position: relative;
+            clip-path: polygon(5% 0%, 95% 0%, 100% 10%, 100% 90%, 95% 100%, 5% 100%, 0% 90%, 0% 10%);
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 2rem;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+        }
+
+        .stat-box {
+            background: 
+                radial-gradient(ellipse at center, #f4e4bc 0%, #d4af37 70%, #8b4513 100%);
+            border: 4px solid #654321;
+            padding: 1rem 2rem;
+            color: #1a0f08;
+            box-shadow: 
+                inset 0 0 20px rgba(139, 69, 19, 0.2),
+                0 0 0 2px #8b4513,
+                0 0 0 6px #2c1810,
+                8px 8px 0 #8b0000,
+                12px 12px 20px rgba(0,0,0,0.6);
+            clip-path: polygon(10% 0%, 90% 0%, 100% 25%, 100% 75%, 90% 100%, 10% 100%, 0% 75%, 0% 25%);
+        }
+
+        .hearts {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+
+        .heart {
+            color: #dc143c;
+            font-size: 1.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .question-container {
+            background: 
+                radial-gradient(ellipse at center, #f4e4bc 0%, #d4af37 50%, #8b4513 100%);
+            border: 8px solid #654321;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 
+                inset 0 0 30px rgba(139, 69, 19, 0.2),
+                0 0 0 3px #8b4513,
+                0 0 0 8px #2c1810,
+                15px 15px 0 #8b4513,
+                20px 20px 30px rgba(0,0,0,0.6);
+            position: relative;
+            clip-path: polygon(5% 0%, 95% 0%, 100% 10%, 100% 90%, 95% 100%, 5% 100%, 0% 90%, 0% 10%);
+        }
+
+        .question-text {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.8rem;
+            color: #1a0f08;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(139, 69, 19, 0.3);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .option-button {
+            background: linear-gradient(135deg, #8b4513, #654321);
+            color: #f4e4bc;
+            border: 4px solid #d4af37;
+            padding: 1.5rem;
+            font-size: 1.1rem;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            clip-path: polygon(10% 0%, 90% 0%, 100% 25%, 100% 75%, 90% 100%, 10% 100%, 0% 75%, 0% 25%);
+            box-shadow: 
+                inset 0 3px 8px rgba(212, 175, 55, 0.3),
+                0 8px 20px rgba(0,0,0,0.6);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .option-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            background: linear-gradient(135deg, #d4af37, #ffd700);
+            color: #1a0f08;
+            box-shadow: 
+                inset 0 5px 15px rgba(0,0,0,0.2),
+                0 15px 35px rgba(0,0,0,0.8);
+        }
+
+        .option-button.correct {
+            background: linear-gradient(135deg, #228B22, #32CD32);
+            border-color: #90EE90;
+        }
+
+        .option-button.incorrect {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            border-color: #FF6347;
+        }
+
+        /* Animación de lingote de oro */
+        .gold-animation {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8rem;
+            z-index: 2000;
+            animation: goldFloat 2s ease-out forwards;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+        }
+
+        @keyframes goldFloat {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: translate(-50%, -60%) scale(1.2);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -80%) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Pantalla de victoria */
+        .victory-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            display: none;
+        }
+
+        .victory-content {
+            background: 
+                radial-gradient(ellipse at center, #f4e4bc 0%, #d4af37 50%, #8b4513 100%);
+            border: 12px solid #654321;
+            padding: 4rem;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 
+                0 0 0 8px #8b4513,
+                0 0 0 20px #2c1810,
+                0 30px 60px rgba(0,0,0,0.9);
+            clip-path: polygon(5% 0%, 95% 0%, 100% 10%, 100% 90%, 95% 100%, 5% 100%, 0% 90%, 0% 10%);
+        }
+
+        .victory-title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 3rem;
+            color: #8b0000;
+            margin-bottom: 2rem;
+            text-shadow: 3px 3px 0px #8b4513;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .victory-stats {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: #1a0f08;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .victory-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        /* Estilos para el logo del equipo */
+        .team-logo-image {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            border: 4px solid #d4af37;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5), inset 0 0 20px rgba(0,0,0,0.3);
+            display: block;
+            margin: 0 auto;
+            background: radial-gradient(circle, #f4e4bc, #d4af37);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cobaej-logo-img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            border: 3px solid #d4af37;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 0 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.5rem;
+            }
+
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            main {
+                padding: 2rem 1rem;
+            }
+
+            .hero-section {
+                padding: 2rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .game-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .victory-buttons {
+                flex-direction: column;
+            }
+
+            .languages-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 2rem;
+                padding: 1rem;
+            }
+
+            .medieval-shield {
+                width: 220px;
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="school-logo">ETD</div>
+                <div class="team-emblem">α</div>
+                <div>
+                    <h1 class="site-title">Escuela Técnica Digital</h1>
+                    <p class="team-name">Equipo Alpha</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#equipo">Equipo</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section" id="inicio">
+            <div class="cobaej-logo">
+                <!-- IMAGEN DEL LOGO DEL EQUIPO EN LA SECCIÓN HERO -->
+                <img src="https://app.leonardo.ai/generation/image/crea-un-logotipo-una-pagina-con-estilo-peleas-d0f53735-cfee-424a-a4e7-bb5b21f1d80f" 
+                     alt="Logo Equipo Alpha - COBAEJ" 
+                     class="cobaej-logo-img"
+                     onerror="this.style.display='none'; document.querySelector('.cobaej-fallback').style.display='block';">
+                
+                <div class="cobaej-fallback" style="display: none;">
+                    <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M60 10 L90 25 L90 85 L60 110 L30 85 L30 25 Z" fill="#d4af37" stroke="#8b4513" stroke-width="3"/>
+                        <path d="M60 15 L85 28 L85 82 L60 105 L35 82 L35 28 Z" fill="#f4e4bc" stroke="#8b4513" stroke-width="2"/>
+                        <rect x="45" y="35" width="30" height="20" fill="#8b4513" rx="2"/>
+                        <line x1="60" y1="35" x2="60" y2="55" stroke="#f4e4bc" stroke-width="2"/>
+                        <line x1="48" y1="40" x2="57" y2="40" stroke="#f4e4bc" stroke-width="1"/>
+                        <line x1="63" y1="40" x2="72" y2="40" stroke="#f4e4bc" stroke-width="1"/>
+                        <line x1="48" y1="45" x2="57" y2="45" stroke="#f4e4bc" stroke-width="1"/>
+                        <line x1="63" y1="45" x2="72" y2="45" stroke="#f4e4bc" stroke-width="1"/>
+                        <line x1="48" y1="50" x2="57" y2="50" stroke="#f4e4bc" stroke-width="1"/>
+                        <line x1="63" y1="50" x2="72" y2="50" stroke="#f4e4bc" stroke-width="1"/>
+                        <rect x="57" y="60" width="6" height="25" fill="#8b4513"/>
+                        <ellipse cx="60" cy="58" rx="8" ry="6" fill="#dc143c"/>
+                        <path d="M52 58 Q60 50 68 58" fill="#ffa500" opacity="0.8"/>
+                        <text x="60" y="95" text-anchor="middle" fill="#8b4513" font-family="Arial Black" font-size="8" font-weight="bold">COBAEJ</text>
+                    </svg>
+                </div>
+            </div>
+            <h1>¡Bienvenidos a Nuestro Sitio Web!</h1>
+            <p>Somos el Equipo Alpha del COBAEJ - Colegio de Bachilleres del Estado de Jalisco. Aquí documentamos nuestro aprendizaje en desarrollo web, programación y tecnología con estilo retro.</p>
+            <a href="#lenguajes" class="cta-button" onclick="showLanguagesPage()">Lenguajes de Programación</a>
+        </section>
+
+        <!-- Página de Lenguajes de Programación (inicialmente oculta) -->
+        <section id="languages-page" style="display: none;">
+            <div class="languages-hero">
+                <h1>⚔️ Arsenal de Lenguajes de Programación ⚔️</h1>
+                <p>Explora los poderosos lenguajes que dominamos en nuestras batallas digitales</p>
+                <button onclick="showMainPage()" class="back-button">🏰 Regresar al Reino Principal</button>
+            </div>
+            
+            <div class="languages-grid">
+                <!-- JavaScript -->
+                <div class="medieval-shield shield-javascript" onclick="selectLanguage('JavaScript')">
+                    <div class="shield-base"></div>
+                    <div class="shield-border"></div>
+                    <div class="shield-metal-effect"></div>
+                    <div class="shield-design">
+                        <div class="shield-icon">JS</div>
+                        <h3 class="shield-title">JavaScript</h3>
+                        <p class="shield-subtitle">El Hechicero del Web</p>
+                    </div>
+                    <div class="shield-rivets">
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                    </div>
+                    <div class="shield-scratches"></div>
+                    <div class="shield-strap"></div>
+                </div>
+                
+                <!-- Python -->
+                <div class="medieval-shield shield-python" onclick="selectLanguage('Python')">
+                    <div class="shield-base"></div>
+                    <div class="shield-border"></div>
+                    <div class="shield-metal-effect"></div>
+                    <div class="shield-design">
+                        <div class="shield-icon">🐍</div>
+                        <h3 class="shield-title">Python</h3>
+                        <p class="shield-subtitle">La Serpiente Sabia</p>
+                    </div>
+                    <div class="shield-rivets">
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                    </div>
+                    <div class="shield-scratches"></div>
+                    <div class="shield-strap"></div>
+                </div>
+                
+                <!-- Java -->
+                <div class="medieval-shield shield-java" onclick="selectLanguage('Java')">
+                    <div class="shield-base"></div>
+                    <div class="shield-border"></div>
+                    <div class="shield-metal-effect"></div>
+                    <div class="shield-design">
+                        <div class="shield-icon">☕</div>
+                        <h3 class="shield-title">Java</h3>
+                        <p class="shield-subtitle">El Guerrero Robusto</p>
+                    </div>
+                    <div class="shield-rivets">
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                    </div>
+                    <div class="shield-scratches"></div>
+                    <div class="shield-strap"></div>
+                </div>
+                
+                <!-- C++ -->
+                <div class="medieval-shield shield-cpp" onclick="selectLanguage('C++')">
+                    <div class="shield-base"></div>
+                    <div class="shield-border"></div>
+                    <div class="shield-metal-effect"></div>
+                    <div class="shield-design">
+                        <div class="shield-icon">C++</div>
+                        <h3 class="shield-title">C++</h3>
+                        <p class="shield-subtitle">El Caballero Veloz</p>
+                    </div>
+                    <div class="shield-rivets">
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                    </div>
+                    <div class="shield-scratches"></div>
+                    <div class="shield-strap"></div>
+                </div>
+                
+                <!-- HTML/CSS -->
+                <div class="medieval-shield shield-html" onclick="selectLanguage('HTML/CSS')">
+                    <div class="shield-base"></div>
+                    <div class="shield-border"></div>
+                    <div class="shield-metal-effect"></div>
+                    <div class="shield-design">
+                        <div class="shield-icon">🎨</div>
+                        <h3 class="shield-title">HTML/CSS</h3>
+                        <p class="shield-subtitle">Los Arquitectos</p>
+                    </div>
+                    <div class="shield-rivets">
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                    </div>
+                    <div class="shield-scratches"></div>
+                    <div class="shield-strap"></div>
+                </div>
+                
+                <!-- PHP -->
+                <div class="medieval-shield shield-php" onclick="selectLanguage('PHP')">
+                    <div class="shield-base"></div>
+                    <div class="shield-border"></div>
+                    <div class="shield-metal-effect"></div>
+                    <div class="shield-design">
+                        <div class="shield-icon">🐘</div>
+                        <h3 class="shield-title">PHP</h3>
+                        <p class="shield-subtitle">El Servidor Leal</p>
+                    </div>
+                    <div class="shield-rivets">
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                    </div>
+                    <div class="shield-scratches"></div>
+                    <div class="shield-strap"></div>
+                </div>
+                
+                <!-- React -->
+                <div class="medieval-shield shield-react" onclick="selectLanguage('React')">
+                    <div class="shield-base"></div>
+                    <div class="shield-border"></div>
+                    <div class="shield-metal-effect"></div>
+                    <div class="shield-design">
+                        <div class="shield-icon">⚛️</div>
+                        <h3 class="shield-title">React</h3>
+                        <p class="shield-subtitle">El Alquimista Moderno</p>
+                    </div>
+                    <div class="shield-rivets">
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                    </div>
+                    <div class="shield-scratches"></div>
+                    <div class="shield-strap"></div>
+                </div>
+                
+                <!-- Node.js -->
+                <div class="medieval-shield shield-node" onclick="selectLanguage('Node.js')">
+                    <div class="shield-base"></div>
+                    <div class="shield-border"></div>
+                    <div class="shield-metal-effect"></div>
+                    <div class="shield-design">
+                        <div class="shield-icon">🟢</div>
+                        <h3 class="shield-title">Node.js</h3>
+                        <p class="shield-subtitle">El Mensajero Rápido</p>
+                    </div>
+                    <div class="shield-rivets">
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                        <div class="rivet"></div>
+                    </div>
+                    <div class="shield-scratches"></div>
+                    <div class="shield-strap"></div>
+                </div>
+            </div>
+            
+            <!-- Botón para comenzar la batalla -->
+            <div style="text-align: center; margin: 3rem 0;">
+                <button class="battle-button" onclick="startBattle()">
+                    ⚔️ Comenzar Batalla ⚔️
+                </button>
+            </div>
+            
+            <!-- Modal de información del lenguaje -->
+            <div id="language-modal" class="language-modal" style="display: none;">
+                <div class="modal-content">
+                    <span class="close-modal" onclick="closeLanguageModal()">&times;</span>
+                    <div id="modal-body">
+                        <!-- Contenido dinámico del lenguaje seleccionado -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página del Juego (inicialmente oculta) -->
+        <section id="game-page" class="game-page">
+            <div class="game-header">
+                <h1>⚔️ Batalla de Lenguajes de Programación ⚔️</h1>
+                <p>Demuestra tu conocimiento y gana lingotes de oro</p>
+            </div>
+            
+            <div class="game-stats">
+                <div class="stat-box">
+                    <h3>Puntuación</h3>
+                    <div id="score">0</div>
+                    <div id="gold-ingots">0 Lingotes</div>
+                </div>
+                
+                <div class="stat-box">
+                    <h3>Vidas</h3>
+                    <div class="hearts" id="hearts">
+                        <span class="heart">❤️</span>
+                        <span class="heart">❤️</span>
+                        <span class="heart">❤️</span>
+                        <span class="heart">❤️</span>
+                        <span class="heart">❤️</span>
+                    </div>
+                </div>
+                
+                <div class="stat-box">
+                    <h3>Pregunta</h3>
+                    <div id="question-number">1/15</div>
+                    <div>Dificultad: <span id="difficulty">Fácil</span></div>
+                </div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-text" id="question-text">
+                    <!-- La pregunta se cargará aquí -->
+                </div>
+                
+                <div class="options-grid" id="options-container">
+                    <!-- Las opciones se cargarán aquí -->
+                </div>
+            </div>
+        </section>
+
+        <div class="content-grid" id="main-content">
+            <div class="content-card">
+                <h2>🎯 Nuestros Objetivos</h2>
+                <p>Como equipo, nos enfocamos en:</p>
+                <ul>
+                    <li>Aprender HTML y CSS desde cero</li>
+                    <li>Crear sitios web funcionales y atractivos</li>
+                    <li>Trabajar en equipo de manera efectiva</li>
+                    <li>Documentar nuestro progreso semanal</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h2>⚡ Tecnologías que Usamos</h2>
+                <p>En nuestros proyectos utilizamos:</p>
+                <ul>
+                    <li>HTML5 para la estructura</li>
+                    <li>CSS3 para el diseño y estilo</li>
+                    <li>Visual Studio Code como editor</li>
+                    <li>Git para control de versiones</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h2>📋 Proyecto Actual</h2>
+                <p>Esta semana estamos trabajando en:</p>
+                <ul>
+                    <li>Crear la estructura básica del sitio</li>
+                    <li>Aplicar estilos CSS profesionales</li>
+                    <li>Hacer el sitio responsive</li>
+                    <li>Añadir interactividad básica</li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="team-section" id="equipo">
+            <h2>Conoce a Nuestro Equipo Alpha</h2>
+            <p>Somos estudiantes apasionados por la tecnología y el desarrollo web</p>
+            
+            <div style="margin: 2rem 0; padding: 2rem; background: linear-gradient(135deg, #2c1810, #1a0f08); border: 5px solid #8b4513; position: relative; display: inline-block; min-width: 350px; box-shadow: inset 0 0 30px rgba(139, 69, 19, 0.3), 0 10px 30px rgba(0,0,0,0.5);">
+                
+                <div style="position: absolute; top: -8px; left: -8px; width: 20px; height: 20px; background: #d4af37; transform: rotate(45deg); border: 2px solid #8b4513;"></div>
+                <div style="position: absolute; top: -8px; right: -8px; width: 20px; height: 20px; background: #d4af37; transform: rotate(45deg); border: 2px solid #8b4513;"></div>
+                <div style="position: absolute; bottom: -8px; left: -8px; width: 20px; height: 20px; background: #d4af37; transform: rotate(45deg); border: 2px solid #8b4513;"></div>
+                <div style="position: absolute; bottom: -8px; right: -8px; width: 20px; height: 20px; background: #d4af37; transform: rotate(45deg); border: 2px solid #8b4513;"></div>
+                
+                <div style="position: absolute; top: 15px; left: 15px; right: 15px; bottom: 15px; border: 2px solid #d4af37; border-style: double;"></div>
+                
+                <h3 style="color: #d4af37; font-family: 'Bebas Neue', cursive; font-size: 1.4rem; margin-bottom: 1.5rem; letter-spacing: 3px; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); text-align: center;">⚔️ ESCUDO HERÁLDICO ⚔️</h3>
+                <h4 style="color: #f4e4bc; font-family: 'Bebas Neue', cursive; font-size: 1.1rem; margin-bottom: 1.5rem; letter-spacing: 2px; text-align: center;">EQUIPO ALPHA</h4>
+                
+                <div style="position: relative; display: inline-block; margin: 0 auto;">
+                    <svg width="180" height="200" style="position: absolute; top: -15px; left: -15px; z-index: 1;" viewBox="0 0 180 200">
+                        <path d="M90 10 L160 40 L160 120 L90 190 L20 120 L20 40 Z" fill="#8b4513" stroke="#d4af37" stroke-width="4"/>
+                        <path d="M90 20 L150 45 L150 115 L90 175 L30 115 L30 45 Z" fill="#2c1810" stroke="#d4af37" stroke-width="2"/>
+                    </svg>
+                    
+                    <!-- IMAGEN DEL LOGOTIPO DEL EQUIPO EN EL ESCUDO HERÁLDICO -->
+                    <img src="https://app.leonardo.ai/generation/image/crea-un-logotipo-una-pagina-con-estilo-peleas-d0f53735-cfee-424a-a4e7-bb5b21f1d80f
+                         alt="Escudo Heráldico del Equipo Alpha - COBAEJ" 
+                         class="team-logo-image"
+                         onerror="this.style.display='none'; document.querySelector('.team-logo-fallback').style.display='block';">
+                    
+                    <div class="team-logo-fallback" style="display: none; text-align: center; padding: 2rem; background: radial-gradient(circle, #8b4513, #2c1810); border: 4px solid #d4af37; border-radius: 50%; width: 150px; height: 150px; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0 auto; box-shadow: 0 0 20px rgba(212, 175, 55, 0.5), inset 0 0 20px rgba(0,0,0,0.3); position: relative; z-index: 2;">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem; color: #d4af37; text-shadow: 2px 2px 4px rgba(0,0,0,0.7);">⚔️</div>
+                        <h4 style="color: #d4af37; font-family: 'Bebas Neue', cursive; font-size: 1rem; margin: 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">ALPHA</h4>
+                        <p style="color: #f4e4bc; margin: 0; font-size: 0.7rem; font-weight: bold;">Próximamente</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem; background: #f4e4bc; border: 3px solid #8b4513; padding: 1rem; position: relative; box-shadow: inset 0 0 10px rgba(139, 69, 19, 0.2);">
+                    <div style="position: absolute; top: 5px; left: 5px; right: 5px; bottom: 5px; border: 1px solid #cd853f; border-style: dashed;"></div>
+                    
+                    <p style="margin: 0; font-size: 0.85rem; color: #8b4513; font-style: italic; text-align: center; font-family: 'Courier Prime', monospace; font-weight: bold;">
+                        🏰 <strong>Pergamino Real:</strong> Aquí se exhibe el escudo heráldico oficial del noble Equipo Alpha
+                    </p>
+                </div>
+            </div>
+            
+            <div class="team-members">
+                <div class="member-card">
+                    <div class="member-avatar">J</div>
+                    <h3>Jonathan Becerra</h3>
+                    <p>Líder de Proyecto</p>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar">A</div>
+                    <h3>Aldo Yerena</h3>
+                    <p>Desarrollador Frontend</p>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar">H</div>
+                    <h3>Hazziel Soto</h3>
+                    <p>Diseñador UX/UI</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pantalla de Victoria -->
+    <div id="victory-screen" class="victory-screen">
+        <div class="victory-content">
+            <h1 class="victory-title">¡Felizidades! ¡Haz Ganado La Batalla!</h1>
+            <div class="victory-stats">
+                <p>Puntuación Final: <span id="final-score">0</span> puntos</p>
+                <p>Lingotes de Oro: <span id="final-gold">0</span></p>
+                <p>Preguntas Acertadas: <span id="correct-answers">0</span>/15</p>
+            </div>
+            <div class="victory-buttons">
+                <button class="battle-button" onclick="restartGame()">⚔️ Jugar Otra Vez</button>
+                <button class="back-button" onclick="exitGame()">🏰 Salir del Juego</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Equipo Alpha - Escuela Técnica Digital. Todos los derechos reservados.</p>
+        <p>Proyecto Semanal: Estructura básica de sitio web con HTML y CSS</p>
+    </footer>
+
+    <script>
+        // Información detallada de cada lenguaje
+        const languageInfo = {
+            'JavaScript': {
+                icon: 'JS',
+                title: 'JavaScript - El Hechicero del Web',
+                description: 'El lenguaje mágico que da vida a las páginas web con interactividad y dinamismo.',
+                features: [
+                    '⚡ Interactividad en tiempo real',
+                    '🌐 Compatible con todos los navegadores',
+                    '📱 Desarrollo web y móvil',
+                    '🔄 Programación asíncrona',
+                    '🎨 Manipulación del DOM'
+                ],
+                difficulty: 'Intermedio',
+                uses: 'Desarrollo web frontend, backend (Node.js), aplicaciones móviles'
+            },
+            'Python': {
+                icon: '🐍',
+                title: 'Python - La Serpiente Sabia',
+                description: 'Un lenguaje elegante y poderoso, perfecto para principiantes y expertos por igual.',
+                features: [
+                    '📚 Sintaxis clara y legible',
+                    '🤖 Inteligencia artificial y ML',
+                    '📊 Análisis de datos',
+                    '🌐 Desarrollo web con Django/Flask',
+                    '🔬 Computación científica'
+                ],
+                difficulty: 'Principiante',
+                uses: 'IA, ciencia de datos, desarrollo web, automatización'
+            },
+            'Java': {
+                icon: '☕',
+                title: 'Java - El Guerrero Robusto',
+                description: 'Un lenguaje sólido y confiable, usado en aplicaciones empresariales de gran escala.',
+                features: [
+                    '🏢 Aplicaciones empresariales',
+                    '📱 Desarrollo Android',
+                    '🔒 Seguridad robusta',
+                    '⚡ Alto rendimiento',
+                    '🌍 Multiplataforma'
+                ],
+                difficulty: 'Intermedio-Avanzado',
+                uses: 'Aplicaciones empresariales, Android, sistemas distribuidos'
+            },
+            'C++': {
+                icon: 'C++',
+                title: 'C++ - El Caballero Veloz',
+                description: 'El lenguaje de los guerreros del rendimiento, ideal para sistemas y videojuegos.',
+                features: [
+                    '⚡ Máximo rendimiento',
+                    '🎮 Desarrollo de videojuegos',
+                    '🖥️ Programación de sistemas',
+                    '🔧 Control de hardware',
+                    '💾 Gestión manual de memoria'
+                ],
+                difficulty: 'Avanzado',
+                uses: 'Videojuegos, sistemas operativos, software de alto rendimiento'
+            },
+            'HTML/CSS': {
+                icon: '🎨',
+                title: 'HTML/CSS - Los Arquitectos',
+                description: 'Los cimientos y el diseño de toda página web, la base de la experiencia digital.',
+                features: [
+                    '🏗️ Estructura web (HTML)',
+                    '🎨 Diseño y estilos (CSS)',
+                    '📱 Diseño responsive',
+                    '✨ Animaciones y efectos',
+                    '🌐 Estándar web universal'
+                ],
+                difficulty: 'Principiante',
+                uses: 'Desarrollo web, diseño de interfaces, páginas web'
+            },
+            'PHP': {
+                icon: '🐘',
+                title: 'PHP - El Servidor Leal',
+                description: 'El guardián del servidor web, especialista en crear sitios web dinámicos.',
+                features: [
+                    '🌐 Desarrollo web backend',
+                    '🗄️ Conexión con bases de datos',
+                    '📝 Sitios web dinámicos',
+                    '🛒 E-commerce (WordPress, etc.)',
+                    '⚡ Fácil despliegue'
+                ],
+                difficulty: 'Intermedio',
+                uses: 'Desarrollo web backend, CMS, aplicaciones web'
+            },
+            'React': {
+                icon: '⚛️',
+                title: 'React - El Alquimista Moderno',
+                description: 'La biblioteca que transforma el desarrollo frontend en una experiencia mágica.',
+                features: [
+                    '⚛️ Componentes reutilizables',
+                    '🔄 Virtual DOM eficiente',
+                    '📱 Aplicaciones SPA',
+                    '🎯 Desarrollo declarativo',
+                    '🌟 Ecosistema robusto'
+                ],
+                difficulty: 'Intermedio',
+                uses: 'Aplicaciones web modernas, interfaces de usuario dinámicas'
+            },
+            'Node.js': {
+                icon: '🟢',
+                title: 'Node.js - El Mensajero Rápido',
+                description: 'JavaScript en el servidor, unificando frontend y backend bajo una sola bandera.',
+                features: [
+                    '⚡ JavaScript en el servidor',
+                    '🔄 Programación asíncrona',
+                    '📦 NPM - Gestor de paquetes',
+                    '🌐 APIs y microservicios',
+                    '📊 Aplicaciones en tiempo real'
+                ],
+                difficulty: 'Intermedio',
+                uses: 'Backend web, APIs, aplicaciones en tiempo real'
+            }
+        };
+
+        // Variables del juego
+        let currentQuestion = 0;
+        let score = 0;
+        let lives = 5;
+        let goldIngots = 0;
+        let questions = [];
+
+        // Preguntas del juego MODIFICADAS - MÁS FÁCILES
+        const gameQuestions = [
+            // Nivel Muy Fácil (1-5)
+            {
+                question: "¿Qué lenguaje se usa para hacer páginas web interactivas?",
+                options: ["Python", "JavaScript", "Java", "C++"],
+                correct: 1,
+                difficulty: "Muy Fácil"
+            },
+            {
+                question: "¿Qué lenguaje es conocido por ser fácil para principiantes?",
+                options: ["C++", "Python", "Java", "PHP"],
+                correct: 1,
+                difficulty: "Muy Fácil"
+            },
+            {
+                question: "¿HTML y CSS se usan principalmente para...?",
+                options: ["Base de datos", "Diseño web", "Inteligencia artificial", "Videojuegos"],
+                correct: 1,
+                difficulty: "Muy Fácil"
+            },
+            {
+                question: "¿Qué lenguaje tiene un logo de una taza de café?",
+                options: ["Python", "JavaScript", "Java", "C++"],
+                correct: 2,
+                difficulty: "Muy Fácil"
+            },
+            {
+                question: "¿Qué lenguaje se ejecuta en los navegadores web?",
+                options: ["Python", "Java", "JavaScript", "C++"],
+                correct: 2,
+                difficulty: "Muy Fácil"
+            },
+            // Nivel Fácil (6-10)
+            {
+                question: "¿Qué lenguaje usa 'print()' para mostrar texto?",
+                options: ["Java", "Python", "JavaScript", "PHP"],
+                correct: 1,
+                difficulty: "Fácil"
+            },
+            {
+                question: "¿React es una biblioteca de...?",
+                options: ["Python", "Java", "JavaScript", "C++"],
+                correct: 2,
+                difficulty: "Fácil"
+            },
+            {
+                question: "¿Qué lenguaje se usa para el desarrollo de Android?",
+                options: ["Swift", "Java", "Python", "JavaScript"],
+                correct: 1,
+                difficulty: "Fácil"
+            },
+            {
+                question: "¿Node.js permite usar JavaScript en...?",
+                options: ["El navegador", "El servidor", "Mobile", "Base de datos"],
+                correct: 1,
+                difficulty: "Fácil"
+            },
+            {
+                question: "¿Qué lenguaje es conocido como 'La Serpiente Sabia'?",
+                options: ["Java", "Python", "PHP", "C++"],
+                correct: 1,
+                difficulty: "Fácil"
+            },
+            // Nivel Intermedio Suave (11-15)
+            {
+                question: "¿Qué lenguaje es más rápido para cálculos matemáticos?",
+                options: ["Python", "JavaScript", "C++", "Java"],
+                correct: 2,
+                difficulty: "Intermedio"
+            },
+            {
+                question: "¿PHP se usa principalmente para...?",
+                options: ["Frontend", "Backend web", "Apps móviles", "Ciencia de datos"],
+                correct: 1,
+                difficulty: "Intermedio"
+            },
+            {
+                question: "¿Qué significa HTML?",
+                options: ["Hyper Text Markup Language", "High Tech Modern Language", "Home Tool Markup Language", "Hyper Transfer Markup Language"],
+                correct: 0,
+                difficulty: "Intermedio"
+            },
+            {
+                question: "¿Qué lenguaje tiene extensiones .js?",
+                options: ["Java", "Python", "JavaScript", "PHP"],
+                correct: 2,
+                difficulty: "Intermedio"
+            },
+            {
+                question: "¿CSS se usa para...?",
+                options: ["Estructura web", "Estilos y diseño", "Programación lógica", "Base de datos"],
+                correct: 1,
+                difficulty: "Intermedio"
+            }
+        ];
+
+        // Función para comenzar la batalla
+        function startBattle() {
+            // Ocultar página de lenguajes
+            document.getElementById('languages-page').style.display = 'none';
+            
+            // Mostrar página del juego
+            document.getElementById('game-page').style.display = 'block';
+            
+            // Reiniciar variables del juego
+            currentQuestion = 0;
+            score = 0;
+            lives = 5;
+            goldIngots = 0;
+            
+            // Mezclar preguntas
+            questions = [...gameQuestions].sort(() => Math.random() - 0.5);
+            
+            // Actualizar interfaz
+            updateGameStats();
+            loadQuestion();
+            
+            // Scroll suave hacia arriba
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Función para cargar una pregunta
+        function loadQuestion() {
+            if (currentQuestion >= questions.length) {
+                endGame();
+                return;
+            }
+            
+            const question = questions[currentQuestion];
+            document.getElementById('question-text').textContent = question.question;
+            document.getElementById('question-number').textContent = `${currentQuestion + 1}/15`;
+            document.getElementById('difficulty').textContent = question.difficulty;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-button';
+                button.textContent = option;
+                button.onclick = () => checkAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        // Función para verificar respuesta
+        function checkAnswer(selectedIndex) {
+            const question = questions[currentQuestion];
+            const options = document.querySelectorAll('.option-button');
+            
+            // Deshabilitar todos los botones
+            options.forEach(button => {
+                button.disabled = true;
+                button.style.cursor = 'not-allowed';
+            });
+            
+            // Marcar respuesta correcta e incorrecta
+            if (selectedIndex === question.correct) {
+                options[selectedIndex].classList.add('correct');
+                score += 50;
+                goldIngots++;
+                showGoldAnimation();
+            } else {
+                options[selectedIndex].classList.add('incorrect');
+                options[question.correct].classList.add('correct');
+                lives--;
+            }
+            
+            // Actualizar estadísticas
+            updateGameStats();
+            
+            // Pasar a siguiente pregunta después de un delay
+            setTimeout(() => {
+                currentQuestion++;
+                if (lives > 0 && currentQuestion < questions.length) {
+                    loadQuestion();
+                } else {
+                    endGame();
+                }
+            }, 2000);
+        }
+
+        // Función para mostrar animación de lingote de oro
+        function showGoldAnimation() {
+            const gold = document.createElement('div');
+            gold.className = 'gold-animation';
+            gold.textContent = '💰';
+            gold.style.position = 'fixed';
+            gold.style.zIndex = '2000';
+            
+            document.body.appendChild(gold);
+            
+            setTimeout(() => {
+                document.body.removeChild(gold);
+            }, 2000);
+        }
+
+        // Función para actualizar estadísticas del juego
+        function updateGameStats() {
+            document.getElementById('score').textContent = score;
+            document.getElementById('gold-ingots').textContent = `${goldIngots} Lingotes`;
+            
+            const heartsContainer = document.getElementById('hearts');
+            heartsContainer.innerHTML = '';
+            
+            for (let i = 0; i < 5; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'heart';
+                heart.textContent = i < lives ? '❤️' : '💔';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // Función para terminar el juego
+        function endGame() {
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-gold').textContent = goldIngots;
+            document.getElementById('correct-answers').textContent = goldIngots;
+            
+            document.getElementById('victory-screen').style.display = 'flex';
+        }
+
+        // Función para reiniciar el juego
+        function restartGame() {
+            document.getElementById('victory-screen').style.display = 'none';
+            startBattle();
+        }
+
+        // Función para salir del juego
+        function exitGame() {
+            document.getElementById('victory-screen').style.display = 'none';
+            document.getElementById('game-page').style.display = 'none';
+            showMainPage();
+        }
+
+        // Función para mostrar la página de lenguajes
+        function showLanguagesPage() {
+            // Ocultar toda la página principal
+            document.querySelector('.hero-section').style.display = 'none';
+            document.getElementById('main-content').style.display = 'none';
+            document.querySelector('.team-section').style.display = 'none';
+            
+            // Mostrar página de lenguajes
+            document.getElementById('languages-page').style.display = 'block';
+            
+            // Scroll suave hacia arriba
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Función para regresar a la página principal
+        function showMainPage() {
+            // Ocultar página de lenguajes y juego
+            document.getElementById('languages-page').style.display = 'none';
+            document.getElementById('game-page').style.display = 'none';
+            document.getElementById('victory-screen').style.display = 'none';
+            
+            // Mostrar toda la página principal
+            document.querySelector('.hero-section').style.display = 'block';
+            document.getElementById('main-content').style.display = 'grid';
+            document.querySelector('.team-section').style.display = 'block';
+            
+            // Scroll suave hacia arriba
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Función para seleccionar un lenguaje y mostrar información
+        function selectLanguage(language) {
+            const info = languageInfo[language];
+            if (!info) return;
+
+            const modalBody = document.getElementById('modal-body');
+            modalBody.innerHTML = `
+                <div style="text-align: center; color: #1a0f08;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">${info.icon}</div>
+                    <h2 style="font-family: 'Cinzel Decorative', cursive; font-size: 2.2rem; margin-bottom: 1rem; color: #8b0000; text-shadow: 2px 2px 4px rgba(139, 69, 19, 0.3);">${info.title}</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 2rem; font-family: 'Cinzel', serif; font-weight: 600; line-height: 1.6;">${info.description}</p>
+                    
+                    <div style="text-align: left; margin-bottom: 2rem;">
+                        <h3 style="font-family: 'Cinzel Decorative', cursive; color: #8b0000; margin-bottom: 1rem; text-align: center;">⚔️ Características Principales ⚔️</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            ${info.features.map(feature => `
+                                <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; font-family: 'Cinzel', serif; font-weight: 600;">
+                                    <span style="position: absolute; left: 0; color: #8b0000;">⚜️</span>
+                                    ${feature}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                        <div style="background: rgba(139, 69, 19, 0.1); padding: 1.5rem; border: 3px solid #8b4513; border-radius: 10px;">
+                            <h4 style="font-family: 'Cinzel Decorative', cursive; color: #8b0000; margin-bottom: 0.5rem;">🎯 Dificultad</h4>
+                            <p style="font-family: 'Cinzel', serif; font-weight: 700; color: #2c1810; font-size: 1.1rem;">${info.difficulty}</p>
+                        </div>
+                        <div style="background: rgba(139, 69, 19, 0.1); padding: 1.5rem; border: 3px solid #8b4513; border-radius: 10px;">
+                            <h4 style="font-family: 'Cinzel Decorative', cursive; color: #8b0000; margin-bottom: 0.5rem;">🏰 Usos Principales</h4>
+                            <p style="font-family: 'Cinzel', serif; font-weight: 600; color: #2c1810; line-height: 1.4;">${info.uses}</p>
+                        </div>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #8b0000, #dc143c); color: #f4e4bc; padding: 1.5rem; border: 4px solid #d4af37; border-radius: 15px; margin-top: 2rem;">
+                        <h4 style="font-family: 'Cinzel Decorative', cursive; margin-bottom: 0.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.7);">⚔️ Estado en el Equipo Alpha ⚔️</h4>
+                        <p style="font-family: 'Cinzel', serif; font-weight: 600; margin: 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">¡Actualmente estudiando y dominando este poderoso lenguaje!</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('language-modal').style.display = 'flex';
+        }
+
+        // Función para cerrar el modal
+        function closeLanguageModal() {
+            document.getElementById('language-modal').style.display = 'none';
+        }
+
+        // Cerrar modal al hacer clic fuera de él
+        document.getElementById('language-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLanguageModal();
+            }
+        });
+
+        // Cerrar modal con la tecla Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLanguageModal();
+            }
+        });
+
+        // Prevenir que los enlaces con # naveguen
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('a[href^="#"]');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('onclick')) {
+                        e.preventDefault();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
